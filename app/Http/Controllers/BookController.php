@@ -99,6 +99,9 @@ class BookController extends Controller
             return response()->json(['error' => 'Book not found'], 404);
         }
 
+        if($book->user_id !== auth()->id()){
+            return response()->json(['error' => 'Not authorized'], 403);
+        }
         // SECURE
         // if(!$user = Auth::user()){
         //     return response()->json(['error' => 'Not autorised'], 401);
@@ -140,11 +143,15 @@ class BookController extends Controller
         }
         // SECURE
         // if(!$user = Auth::user()){
-        //     return response()->json(['error' => 'Not autorised'], 401);
-        // }
-        // if($user->id != $book->user_id){
-        //     return response()->json(['error' => 'Not autorised'], 401);
-        // }
+         //   return response()->json(['error' => 'Not autorised'], 401);
+      //   }
+      //   if($user->id != $book->user_id){
+      //       return response()->json(['error' => 'Not autorised'], 401);
+       //  }
+
+       if($book->user_id != Auth::id()){
+            return response()->json(['error' => 'Not authorized'], 403);
+        }
 
         // UNSECURE
         $book->delete();
